@@ -385,7 +385,7 @@
 
       <div id="descarga" class="cta-group">
         <button onclick="openLoginModal()" class="btn-primary">🚀 Iniciar Sesión y Entrar a la App</button>
-        <a id="heroDownloadApkBtn" href="#" class="btn-secondary">⬇️ Descargar App Android (APK)</a>
+        <a id="heroDownloadApkBtn" href="descargar.html" target="_blank" class="btn-secondary">⬇️ Descargar App Android (APK)</a>
       </div>
 
       <div class="stores-box">
@@ -528,7 +528,7 @@
         <p id="accountDetailText" style="color:#d4d4d8; font-size:0.88rem;"></p>
 
         <a id="openAppBtn" href="#" class="btn-launch-app">📲 ABRIR APP CÁMARA 360</a>
-        <a id="modalDownloadApkBtn" href="#" class="btn-secondary" style="display:block; width:100%; margin-top:10px; padding:12px; font-size:0.9rem;">
+        <a id="modalDownloadApkBtn" href="descargar.html" target="_blank" class="btn-secondary" style="display:block; width:100%; margin-top:10px; padding:12px; font-size:0.9rem;">
           ⬇️ DESCARGAR APP ANDROID (APK)
         </a>
         <a id="waRenewBtn" href="#" target="_blank" class="btn-wa" style="display:none;">💬 PEDIR / RENOVAR LICENCIA POR WHATSAPP</a>
@@ -545,8 +545,7 @@
     const APP_SECRET = "DGamePCB_360_Secr3t_2026!";
     const WHATSAPP_NUMBER = "5215500000000";
     const ANDROID_PACKAGE = "com.dgamepcb.camara360";
-    // 👇 PEGA AQUÍ EL ENLACE DIRECTO A TU ARCHIVO app-release.apk 👇
-    const APK_DOWNLOAD_URL = "https://github.com";
+    const APK_DOWNLOAD_PAGE = "descargar.html";
 
     document.addEventListener("DOMContentLoaded", () => {
       const heroApkBtn = document.getElementById("heroDownloadApkBtn");
@@ -554,8 +553,8 @@
       const planMensualWa = document.getElementById("planMensualWa");
       const planAnualWa = document.getElementById("planAnualWa");
 
-      if (heroApkBtn) heroApkBtn.href = APK_DOWNLOAD_URL;
-      if (modalApkBtn) modalApkBtn.href = APK_DOWNLOAD_URL;
+      if (heroApkBtn) heroApkBtn.href = APK_DOWNLOAD_PAGE;
+      if (modalApkBtn) modalApkBtn.href = APK_DOWNLOAD_PAGE;
       if (planMensualWa) {
         planMensualWa.href = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, me interesa adquirir una LICENCIA MENSUAL para Cámara 360.")}`;
       }
