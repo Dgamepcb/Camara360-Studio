@@ -547,6 +547,36 @@
     const ANDROID_PACKAGE = "com.dgamepcb.camara360";
     const APK_DOWNLOAD_PAGE = "descargar.html";
     
+   
+    let googleBtnRendered = false;
+
+    function loadAndRenderGoogleBtn() {
+      if (googleBtnRendered) return;
+
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        window.google.accounts.id.initialize({
+          client_id: GOOGLE_WEB_CLIENT_ID,
+          callback: handleGoogleCredentialResponse
+        });
+        window.google.accounts.id.renderButton(
+          document.getElementById("googleBtnContainer"),
+          { theme: "filled_black", size: "large", shape: "pill", text: "signin_with" }
+        );
+        googleBtnRendered = true;
+        return;
+      }
+
+      if (!document.getElementById("gsi-client-script")) {
+        const script = document.createElement("script");
+        script.id = "gsi-client-script";
+        script.src = "https://" + "accounts.google" + ".com/gsi/client";
+        script.async = true;
+        script.defer = true;
+        script.onload = loadAndRenderGoogleBtn;
+        document.head.appendChild(script);
+      }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       const heroApkBtn = document.getElementById("heroDownloadApkBtn");
       const modalApkBtn = document.getElementById("modalDownloadApkBtn");
@@ -561,10 +591,12 @@
       if (planAnualWa) {
         planAnualWa.href = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, me interesa adquirir una LICENCIA ANUAL para Cámara 360.")}`;
       }
+      loadAndRenderGoogleBtn();
     });
 
     function openLoginModal() {
       document.getElementById("loginModal").classList.add("active");
+      loadAndRenderGoogleBtn();
     }
 
     function closeLoginModal() {
@@ -579,19 +611,6 @@
       ).join(''));
       return JSON.parse(jsonPayload);
     }
-
-    window.onload = function () {
-      if (window.google && google.accounts) {
-        google.accounts.id.initialize({
-          client_id: GOOGLE_WEB_CLIENT_ID,
-          callback: handleGoogleCredentialResponse
-        });
-        google.accounts.id.renderButton(
-          document.getElementById("googleBtnContainer"),
-          { theme: "filled_black", size: "large", shape: "pill", text: "signin_with" }
-        );
-      }
-    };
 
     async function handleGoogleCredentialResponse(response) {
       const profile = parseJwt(response.credential);
