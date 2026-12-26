@@ -174,6 +174,11 @@
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 24px;
     }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -370,6 +375,7 @@
       </a>
       <nav class="nav-links">
         <a href="#funciones">Funciones</a>
+        <a href="#instrucciones">Instrucciones</a>
         <a href="#planes">Planes</a>
         <a href="#soporte">Soporte</a>
       </nav>
@@ -385,7 +391,7 @@
 
       <div id="descarga" class="cta-group">
         <button onclick="openLoginModal()" class="btn-primary">🚀 Iniciar Sesión y Entrar a la App</button>
-        <a id="heroDownloadApkBtn" href="descargar.html" target="_blank" class="btn-secondary">⬇️ Descargar App Android (APK)</a>
+        <a id="heroDownloadApkBtn" href="#" class="btn-secondary">⬇️ Descargar App Android (APK)</a>
       </div>
 
       <div class="stores-box">
@@ -431,6 +437,36 @@
         <div class="icon-box">📡</div>
         <h3>Entrega Instantánea por QR</h3>
         <p>Genera un código QR en pantalla para que el invitado descargue su video directo a su celular en segundos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="instrucciones" class="section" style="border-top: 1px solid var(--border);">
+    <div class="section-header">
+      <h2>Guía Rápida de Instalación y Uso</h2>
+      <p>Pon a trabajar tu cabina 360° en menos de 3 minutos siguiendo estos 4 pasos.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <div class="icon-box" style="color:#f3e5ab; font-weight:800;">1</div>
+        <h3>Instala el APK en Android</h3>
+        <p>Descarga el archivo <strong>app-release.apk</strong>, ábrelo desde tus notificaciones y activa <em>"Permitir desde esta fuente"</em> si Android lo solicita.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box" style="color:#f3e5ab; font-weight:800;">2</div>
+        <h3>Conecta tu Cuenta Google</h3>
+        <p>Inicia sesión con Google para activar tu <strong>Versión Demo</strong> o tu <strong>Licencia VIP</strong> y crear tus carpetas <em>Banners_360</em> y <em>Audios_360</em> en Drive.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box" style="color:#f3e5ab; font-weight:800;">3</div>
+        <h3>Configura Marco y Música</h3>
+        <p>Escribe el nombre del evento y elige tu marco PNG transparente y canción MP3 directamente desde tu Google Drive o desde tu teléfono.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box" style="color:#f3e5ab; font-weight:800;">4</div>
+        <h3>Graba y Comparte por QR</h3>
+        <p>Selecciona tu lente, elige un efecto de brillo (<em>Glam Glow</em>, <em>Oro</em> o <em>Diamante</em>) y muestra el <strong>Código QR</strong> final a tus invitados.</p>
       </div>
     </div>
   </section>
@@ -528,7 +564,7 @@
         <p id="accountDetailText" style="color:#d4d4d8; font-size:0.88rem;"></p>
 
         <a id="openAppBtn" href="#" class="btn-launch-app">📲 ABRIR APP CÁMARA 360</a>
-        <a id="modalDownloadApkBtn" href="descargar.html" target="_blank" class="btn-secondary" style="display:block; width:100%; margin-top:10px; padding:12px; font-size:0.9rem;">
+        <a id="modalDownloadApkBtn" href="#" class="btn-secondary" style="display:block; width:100%; margin-top:10px; padding:12px; font-size:0.9rem;">
           ⬇️ DESCARGAR APP ANDROID (APK)
         </a>
         <a id="waRenewBtn" href="#" target="_blank" class="btn-wa" style="display:none;">💬 PEDIR / RENOVAR LICENCIA POR WHATSAPP</a>
@@ -540,14 +576,14 @@
   </div>
 
   <script>
-    const GOOGLE_WEB_CLIENT_ID = "629759688431-mhgegsp3ta6650c1q9h9t7jag6m32dna.apps.googleusercontent.com";
-    const LICENSE_SERVER_URL = "https://script.google.com/macros/s/AKfycbzWlhHBBuUpJKdjl6FXmirgLWsrfzWB8JGmEu1XKBfhXby_Vac278duEkhsT41Zao1R/exec";
+    const GOOGLE_WEB_CLIENT_ID = "PEGA_AQUI_TU_googleusercontent.com";
+    const LICENSE_SERVER_URL = "https://google.com";
     const APP_SECRET = "DGamePCB_360_WebRead_2026";
     const WHATSAPP_NUMBER = "525543132044";
     const ANDROID_PACKAGE = "com.dgamepcb.camara360";
-    const APK_DOWNLOAD_PAGE = "https://github.com/Dgamepcb/Camara360-Studio/releases/download/v1.0.0/app-release.apk";
-    
-   
+    // 👇 PEGA AQUÍ EL ENLACE DE DESCARGA DIRECTA DE TU APK EN GITHUB RELEASES 👇
+    const APK_DOWNLOAD_PAGE = "https://github.com";
+
     let googleBtnRendered = false;
 
     function loadAndRenderGoogleBtn() {
