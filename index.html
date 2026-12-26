@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cámara 360 Studio Edition | App Profesional para Cabinas 360</title>
   <meta name="description" content="Software profesional para cabinas de video 360°. Cámara lenta automática, marcos PNG y audio personalizados, y entrega instantánea por código QR." />
+  <script src="https://google.com" async defer></script>
   <style>
     :root {
       --bg-dark: #09090b;
@@ -15,6 +16,7 @@
       --fuchsia: #d946ef;
       --purple: #9333ea;
       --cyan: #22d3ee;
+      --gold: #d4af37;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -65,12 +67,14 @@
     .nav-links { display: flex; gap: 24px; font-size: 0.9rem; color: var(--text-muted); }
     .nav-links a:hover { color: #fff; }
     .btn-sm {
-      background: var(--fuchsia);
+      background: linear-gradient(90deg, #c026d3, #7e22ce);
       color: #fff;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.875rem;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 8px;
+      border: none;
+      cursor: pointer;
     }
 
     /* Hero */
@@ -117,8 +121,11 @@
       background: linear-gradient(90deg, #c026d3, #7e22ce);
       color: #fff;
       font-weight: 700;
+      font-size: 1rem;
       padding: 16px 32px;
       border-radius: 12px;
+      border: none;
+      cursor: pointer;
       box-shadow: 0 10px 25px rgba(192, 38, 211, 0.3);
     }
     .btn-secondary {
@@ -232,6 +239,7 @@
       font-weight: 600;
       padding: 12px;
       border-radius: 10px;
+      cursor: pointer;
     }
     .plan-card.featured .btn-plan {
       background: linear-gradient(90deg, #c026d3, #7e22ce);
@@ -279,6 +287,74 @@
     .footer-links { display: flex; gap: 20px; }
     .footer-links a:hover { color: #e4e4e7; }
 
+    /* Modal de Inicio de Sesión / Portal App */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-card {
+      background: #14141c;
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      max-width: 430px;
+      width: 100%;
+      padding: 30px 26px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin: 14px 0;
+    }
+    .status-vip { background: rgba(212, 175, 55, 0.18); color: #f3e5ab; border: 1px solid var(--gold); }
+    .status-demo { background: rgba(34, 211, 238, 0.15); color: #67e8f9; border: 1px solid var(--cyan); }
+    .status-expired { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid #ef4444; }
+    .btn-launch-app {
+      display: block;
+      width: 100%;
+      background: linear-gradient(90deg, #e5c158, #d4af37);
+      color: #09090b;
+      font-weight: 900;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 14px;
+      letter-spacing: 0.04em;
+    }
+    .btn-wa {
+      display: block;
+      width: 100%;
+      background: #25D366;
+      color: #09090b;
+      font-weight: 800;
+      padding: 13px;
+      border-radius: 12px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
     @media (max-width: 640px) {
       .nav-links { display: none; }
     }
@@ -297,7 +373,7 @@
         <a href="#planes">Planes</a>
         <a href="#soporte">Soporte</a>
       </nav>
-      <a href="#descarga" class="btn-sm">Probar Gratis</a>
+      <button onclick="openLoginModal()" class="btn-sm">Iniciar Sesión</button>
     </div>
   </header>
 
@@ -305,11 +381,11 @@
     <div class="hero-inner">
       <span class="badge">✨ Edición Profesional para Eventos</span>
       <h1>Graba en cámara lenta y entrega videos 360° al instante por <span class="gradient-text">Código QR</span></h1>
-      <p>Convierte tu dispositivo en una estación de video 360° sin depender de internet. Personaliza marcos PNG, sincroniza música y comparte con tus invitados en segundos.</p>
+      <p>Convierte tu dispositivo en una estación de video 360° profesional. Personaliza marcos PNG, sincroniza música, añade brillos y comparte con tus invitados en segundos.</p>
 
       <div id="descarga" class="cta-group">
-        <a href="mailto:sprevia@gmail.com" class="btn-primary">⬇️ Solicitar Demo Gratuita</a>
-        <a href="#planes" class="btn-secondary">Ver Licencias y Precios</a>
+        <button onclick="openLoginModal()" class="btn-primary">🚀 Iniciar Sesión y Entrar a la App</button>
+        <a id="heroDownloadApkBtn" href="#" class="btn-secondary">⬇️ Descargar App Android (APK)</a>
       </div>
 
       <div class="stores-box">
@@ -325,8 +401,8 @@
           <div class="store-pill">
             <span>▶️</span>
             <div>
-              <small>Próximamente en</small>
-              <strong>Google Play</strong>
+              <small>Disponible en</small>
+              <strong>Android APK / Play</strong>
             </div>
           </div>
         </div>
@@ -337,24 +413,24 @@
   <section id="funciones" class="section">
     <div class="section-header">
       <h2>Diseñada para trabajar sin límites en eventos</h2>
-      <p>Todo el procesamiento ocurre directamente en tu equipo para máxima velocidad y cero fallos en el salón.</p>
+      <p>Todo el procesamiento ocurre directamente en tu equipo para máxima velocidad y respaldo automático en tu Google Drive.</p>
     </div>
 
     <div class="grid-3">
       <div class="card">
         <div class="icon-box">🎬</div>
-        <h3>Cámara Lenta Automática</h3>
-        <p>Efectos de velocidad fluidos y transiciones dinámicas renderizadas al instante apenas termina el giro de la plataforma.</p>
+        <h3>Cámara Lenta y Brillos</h3>
+        <p>Efectos de velocidad fluidos, Glam Glow y destellos luminosos renderizados al instante apenas termina el giro de la plataforma.</p>
       </div>
       <div class="card">
         <div class="icon-box">🎨</div>
-        <h3>Banners y Audio a Medida</h3>
-        <p>Importa fácilmente el marco PNG transparente de cada boda, XV años o marca junto con la canción exacta del evento.</p>
+        <h3>Banners y Audio desde Drive</h3>
+        <p>Sincroniza tus carpetas Banners_360 y Audios_360 para elegir el marco PNG y la canción exacta de cada evento en un toque.</p>
       </div>
       <div class="card">
         <div class="icon-box">📡</div>
-        <h3>QR Dual: Online y Offline</h3>
-        <p>Genera un código QR en pantalla para que el invitado descargue su video directo a su celular, incluso en salones sin internet.</p>
+        <h3>Entrega Instantánea por QR</h3>
+        <p>Genera un código QR en pantalla para que el invitado descargue su video directo a su celular en segundos.</p>
       </div>
     </div>
   </section>
@@ -371,15 +447,15 @@
           <div>
             <span class="plan-tag" style="color:#a1a1aa;">Evaluación</span>
             <h3 style="margin-top:8px;">Versión Demo</h3>
-            <div class="plan-price">$0 <span>/ gratis</span></div>
+            <div class="plan-price">$0 <span>/ 5 días</span></div>
             <ul class="plan-list">
-              <li>✅ Prueba cámara lenta y QR</li>
+              <li>✅ 5 videos de prueba por día</li>
               <li>✅ Carga de marcos PNG y audio</li>
-              <li>✅ Modo Offline sin internet</li>
-              <li>⚠️ Incluye marca de agua de prueba</li>
+              <li>✅ Entrega por Código QR</li>
+              <li>⚠️ Marca de agua en días 4 y 5</li>
             </ul>
           </div>
-          <a href="mailto:sprevia@gmail.com" class="btn-plan">Solicitar Demo</a>
+          <button onclick="openLoginModal()" class="btn-plan" style="border:none;">Entrar con Google</button>
         </div>
 
         <div class="plan-card">
@@ -390,11 +466,11 @@
             <ul class="plan-list">
               <li>✅ Sin marca de agua</li>
               <li>✅ Eventos y videos ilimitados</li>
-              <li>✅ Compartir QR Online y Offline</li>
+              <li>✅ Respaldo automático en Google Drive</li>
               <li>✅ Soporte técnico directo</li>
             </ul>
           </div>
-          <a href="mailto:sprevia@gmail.com" class="btn-plan">Solicitar Activación</a>
+          <a id="planMensualWa" href="#" target="_blank" class="btn-plan">Solicitar por WhatsApp</a>
         </div>
 
         <div class="plan-card featured">
@@ -410,7 +486,7 @@
               <li>✅ Actualizaciones y soporte prioritario</li>
             </ul>
           </div>
-          <a href="mailto:sprevia@gmail.com" class="btn-plan">Adquirir Licencia</a>
+          <a id="planAnualWa" href="#" target="_blank" class="btn-plan">Adquirir Licencia Anual</a>
         </div>
       </div>
     </div>
@@ -418,7 +494,7 @@
 
   <section id="soporte" class="support-box">
     <h2 style="font-size:2rem; font-weight:800; margin-bottom:12px;">Soporte Técnico y Contacto</h2>
-    <p style="color:var(--text-muted);">¿Tienes dudas sobre compatibilidad de dispositivos, configuración de red offline o activación de tu licencia? Escríbenos directamente.</p>
+    <p style="color:var(--text-muted);">¿Tienes dudas sobre compatibilidad de dispositivos o activación de tu licencia? Escríbenos directamente.</p>
     <div class="email-card">
       <span style="font-size:0.85rem; color:var(--text-muted);">Correo oficial de atención y soporte:</span>
       <a href="mailto:sprevia@gmail.com" class="email-link">sprevia@gmail.com</a>
@@ -434,6 +510,155 @@
       </div>
     </div>
   </footer>
+
+  <!-- MODAL DE ACCESO CON GOOGLE, APERTURA DE APP Y DESCARGA DE APK -->
+  <div id="loginModal" class="modal-backdrop">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeLoginModal()">&times;</button>
+      <h3 style="color:#f3e5ab; letter-spacing:2px; font-size:1.3rem;">CÁMARA 360</h3>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-top:6px;">
+        Inicia sesión con tu cuenta de Google para verificar tu licencia y abrir la aplicación.
+      </p>
+
+      <div id="googleBtnContainer" style="display:flex; justify-content:center; margin-top:22px;"></div>
+
+      <div id="accountPanel" style="display:none; margin-top:18px;">
+        <p id="userEmailLabel" style="color:#d4af37; font-weight:700; font-size:0.9rem;"></p>
+        <div id="accountStatusBadge" class="status-pill status-vip">Verificando...</div>
+        <p id="accountDetailText" style="color:#d4d4d8; font-size:0.88rem;"></p>
+
+        <a id="openAppBtn" href="#" class="btn-launch-app">📲 ABRIR APP CÁMARA 360</a>
+        <a id="modalDownloadApkBtn" href="#" class="btn-secondary" style="display:block; width:100%; margin-top:10px; padding:12px; font-size:0.9rem;">
+          ⬇️ DESCARGAR APP ANDROID (APK)
+        </a>
+        <a id="waRenewBtn" href="#" target="_blank" class="btn-wa" style="display:none;">💬 PEDIR / RENOVAR LICENCIA POR WHATSAPP</a>
+        <button onclick="signOutWeb()" style="background:none; border:none; color:#a1a1aa; font-size:0.8rem; margin-top:14px; cursor:pointer;">
+          Cambiar cuenta de Google
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_WEB_CLIENT_ID = "TU_WEB_CLIENT_googleusercontent.com";
+    const LICENSE_SERVER_URL = "https://google.com";
+    const APP_SECRET = "DGamePCB_360_Secr3t_2026!";
+    const WHATSAPP_NUMBER = "5215500000000";
+    const ANDROID_PACKAGE = "com.dgamepcb.camara360";
+    // 👇 PEGA AQUÍ EL ENLACE DIRECTO A TU ARCHIVO app-release.apk 👇
+    const APK_DOWNLOAD_URL = "https://github.com";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const heroApkBtn = document.getElementById("heroDownloadApkBtn");
+      const modalApkBtn = document.getElementById("modalDownloadApkBtn");
+      const planMensualWa = document.getElementById("planMensualWa");
+      const planAnualWa = document.getElementById("planAnualWa");
+
+      if (heroApkBtn) heroApkBtn.href = APK_DOWNLOAD_URL;
+      if (modalApkBtn) modalApkBtn.href = APK_DOWNLOAD_URL;
+      if (planMensualWa) {
+        planMensualWa.href = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, me interesa adquirir una LICENCIA MENSUAL para Cámara 360.")}`;
+      }
+      if (planAnualWa) {
+        planAnualWa.href = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, me interesa adquirir una LICENCIA ANUAL para Cámara 360.")}`;
+      }
+    });
+
+    function openLoginModal() {
+      document.getElementById("loginModal").classList.add("active");
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginModal").classList.remove("active");
+    }
+
+    function parseJwt(token) {
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const jsonPayload = decodeURIComponent(atob(base64).split('').map(c =>
+        '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+      ).join(''));
+      return JSON.parse(jsonPayload);
+    }
+
+    window.onload = function () {
+      if (window.google && google.accounts) {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_WEB_CLIENT_ID,
+          callback: handleGoogleCredentialResponse
+        });
+        google.accounts.id.renderButton(
+          document.getElementById("googleBtnContainer"),
+          { theme: "filled_black", size: "large", shape: "pill", text: "signin_with" }
+        );
+      }
+    };
+
+    async function handleGoogleCredentialResponse(response) {
+      const profile = parseJwt(response.credential);
+      const email = profile.email;
+
+      document.getElementById("googleBtnContainer").style.display = "none";
+      document.getElementById("accountPanel").style.display = "block";
+      document.getElementById("userEmailLabel").textContent = email;
+
+      const badge = document.getElementById("accountStatusBadge");
+      const detail = document.getElementById("accountDetailText");
+      const openAppBtn = document.getElementById("openAppBtn");
+      const waRenewBtn = document.getElementById("waRenewBtn");
+
+      badge.textContent = "Verificando licencia...";
+      badge.className = "status-pill status-vip";
+
+      const encodedEmail = encodeURIComponent(email);
+      openAppBtn.href = `intent://login?email=${encodedEmail}#Intent;scheme=camara360;package=${ANDROID_PACKAGE};end`;
+
+      try {
+        const res = await fetch(LICENSE_SERVER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            appSecret: APP_SECRET,
+            action: "bootstrap_account",
+            email: email,
+            deviceId: "WEB_PORTAL_" + email
+          })
+        });
+        const data = await res.json();
+
+        if (data.status === "ok_vip" || data.status === "device_conflict") {
+          badge.textContent = "✅ LICENCIA VIP ACTIVA (" + (data.plan || "ANUAL") + ")";
+          badge.className = "status-pill status-vip";
+          detail.textContent = "Tu cuenta está lista. Toca el botón dorado para entrar directo a la cabina (o descarga el APK si aún no la instalas).";
+          openAppBtn.style.display = "block";
+          waRenewBtn.style.display = "none";
+        } else if (data.status === "expired_vip") {
+          badge.textContent = "⚠️ LICENCIA CADUCADA";
+          badge.className = "status-pill status-expired";
+          detail.textContent = data.message || "Tu licencia ha vencido. Renuévala por WhatsApp para seguir usando la cabina.";
+          openAppBtn.style.display = "none";
+          waRenewBtn.style.display = "block";
+          waRenewBtn.href = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, quiero renovar mi licencia de Cámara 360. Mi correo es: " + email)}`;
+        } else {
+          badge.textContent = "✨ VERSIÓN DEMO DISPONIBLE";
+          badge.className = "status-pill status-demo";
+          detail.textContent = `Tienes ${data.daysLeft ?? 5} días de prueba (${data.videosLeftToday ?? 5} videos disponibles hoy).`;
+          openAppBtn.style.display = "block";
+          waRenewBtn.style.display = "block";
+          waRenewBtn.href = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, me interesa adquirir una licencia VIP de Cámara 360. Mi correo es: " + email)}`;
+        }
+      } catch (err) {
+        badge.textContent = "LISTO PARA ABRIR APP";
+        detail.textContent = "Toca el botón de abajo para abrir Cámara 360 en tu teléfono.";
+        openAppBtn.style.display = "block";
+      }
+    }
+
+    function signOutWeb() {
+      document.getElementById("googleBtnContainer").style.display = "flex";
+      document.getElementById("accountPanel").style.display = "none";
+    }
+  </script>
 
 </body>
 </html>
